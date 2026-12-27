@@ -1,184 +1,313 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HomeCare — Home Service Booking System</title>
+  <title>HomeCare — Home Services</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
-  <!-- Navigation -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#" class="brand" id="brandHome">
-        <span class="brand-logo">🏠</span>
-        <div>
+  <!-- App Header + Dedicated Role-Scoped Navigation Bar -->
+  <header class="app-header">
+    <div class="topbar">
+      <div class="container nav-inner">
+        <a href="#explore" class="brand" id="brandHome">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5 12 3l9 7.5"/>
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+              <path d="M9.5 21v-6.5h5V21"/>
+            </svg>
+          </span>
           <span class="brand-name">HomeCare</span>
-          <span class="brand-tag">Home Services</span>
-        </div>
-      </a>
+          <span class="role-header-badge hidden" id="headerRoleBadge">Client</span>
+        </a>
 
-      <nav class="nav-links" id="navLinks">
-        <button class="nav-btn active" data-view="explore">Explore Services</button>
-        <button class="nav-btn hidden" data-view="bookings" id="navBookings">My Bookings</button>
-        <button class="nav-btn hidden" data-view="provider" id="navProvider">Provider Studio</button>
-        <button class="nav-btn hidden" data-view="admin" id="navAdmin">Admin Console</button>
-      </nav>
-
-      <div class="nav-auth" id="navAuth">
-        <button class="btn btn-ghost" id="btnOpenLogin">Sign In</button>
-        <button class="btn btn-primary" id="btnOpenRegister">Get Started</button>
-      </div>
-
-      <div class="nav-user hidden" id="navUser">
-        <div class="user-pill">
-          <span class="user-avatar" id="userAvatar">Z</span>
-          <div class="user-meta">
-            <span class="user-name" id="userName">User</span>
-            <span class="user-role" id="userRole">customer</span>
+        <div class="nav-right">
+          <!-- Two Strictly Separated Login Buttons when logged out -->
+          <div class="quick-auth-bar" id="guestQuickBar">
+            <button type="button" class="btn btn-primary btn-sm" id="btnTopClientLogin">
+              Client Login
+            </button>
+            <button type="button" class="btn btn-emerald btn-sm" id="btnTopWorkerLogin">
+              Worker Login
+            </button>
           </div>
+
+          <div class="notif-wrapper hidden" id="notifWrapper">
+            <button class="icon-btn" id="btnNotifications" title="Notifications" aria-label="Notifications">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span class="notif-badge hidden" id="notifBadge">0</span>
+            </button>
+            <div class="notif-dropdown hidden" id="notifDropdown">
+              <div class="notif-header">
+                <strong>Notifications</strong>
+                <button class="text-action" id="btnMarkAllRead">Clear</button>
+              </div>
+              <div class="notif-list" id="notifList"></div>
+            </div>
+          </div>
+
+          <div id="navUser" class="nav-user hidden">
+            <button class="user-pill" id="btnOpenProfile" title="Profile">
+              <span class="user-avatar" id="userAvatar">Z</span>
+              <span class="user-name" id="userName">User</span>
+            </button>
+            <button class="btn btn-ghost btn-sm" id="btnLogout">Logout</button>
+          </div>
+
+          <button class="icon-btn" id="btnThemeToggle" title="Dark / Light" aria-label="Toggle theme">
+            <svg id="iconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg id="iconSun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
         </div>
-        <button class="btn btn-ghost btn-sm" id="btnLogout">Logout</button>
+      </div>
+    </div>
+
+    <!-- Dedicated Standalone Navigation Bar (Dynamically Scoped to Guest / Client / Worker / Admin) -->
+    <div class="nav-bar-standalone">
+      <div class="container">
+        <nav class="nav-links" id="navLinks" aria-label="Primary"></nav>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
   <main>
-    <!-- EXPLORE VIEW -->
+    <!-- 1. SERVICES CATALOG -->
     <section id="view-explore" class="view active">
-      <div class="hero">
-        <div class="container hero-inner">
-          <div class="hero-copy">
-            <span class="pill-badge">✨ Trusted Home Professionals on Demand</span>
-            <h1>Book Verified Home Services in Minutes</h1>
-            <p>Plumbing, electrical, AC servicing, deep cleaning, carpentry, and painting — transparent pricing, instant scheduling, and verified customer reviews.</p>
-
-            <div class="search-bar">
-              <input type="text" id="searchInput" placeholder="Search services (e.g., AC cleaning, plumbing, electrical)..." />
-              <button class="btn btn-primary" id="btnSearch">Search</button>
-            </div>
-
-            <div class="demo-bar" id="demoQuickLogin">
-              <span class="demo-label">Quick Demo Login:</span>
-              <button class="demo-chip" data-demo="customer">👤 Customer</button>
-              <button class="demo-chip" data-demo="provider">🛠️ Provider</button>
-              <button class="demo-chip" data-demo="admin">🛡️ Admin</button>
-            </div>
+      <div class="container page-wrap">
+        <div class="top-toolbar">
+          <div class="search-box">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="searchInput" placeholder="Search services (AC, plumbing, electrical, cleaning...)" />
+            <button type="button" class="search-clear hidden" id="btnClearSearch" aria-label="Clear">&times;</button>
           </div>
 
-          <div class="hero-stats-card">
-            <div class="stat-item">
-              <strong id="heroServiceCount">9+</strong>
-              <span>Verified Services</span>
-            </div>
-            <div class="stat-item">
-              <strong>6</strong>
-              <span>Categories</span>
-            </div>
-            <div class="stat-item">
-              <strong>4.9 ★</strong>
-              <span>Avg. Rating</span>
-            </div>
-            <div class="stat-item">
-              <strong>24/7</strong>
-              <span>Booking Support</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="container section">
-        <div class="section-header">
-          <div>
-            <h2>Browse by Category</h2>
-            <p class="muted">Select a category to filter available professionals</p>
-          </div>
-          <div class="price-filter">
-            <label for="maxPriceFilter">Max Price (EGP):</label>
-            <input type="number" id="maxPriceFilter" placeholder="Any" min="0" step="50" />
-            <button class="btn btn-ghost btn-sm" id="btnClearFilters">Reset</button>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btnToolbarPostRequest">+ Post Request</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnFavoritesFilter">Saved</button>
+            <select id="sortSelect" class="select-pill" aria-label="Sort services">
+              <option value="rating">Top Rated</option>
+              <option value="price_asc">Lowest Price</option>
+              <option value="price_desc">Highest Price</option>
+              <option value="duration_asc">Quickest</option>
+            </select>
           </div>
         </div>
 
-        <div class="category-pills" id="categoryPills"></div>
+        <div class="category-tabs" id="categoryPills"></div>
 
         <div class="services-grid" id="servicesGrid">
-          <div class="loading-state">Loading services...</div>
+          <div class="loading-state">Loading...</div>
         </div>
       </div>
     </section>
 
-    <!-- CUSTOMER BOOKINGS VIEW -->
+    <!-- 2A. DEDICATED CLIENT LOGIN VIEW -->
+    <section id="view-client-login" class="view">
+      <div class="container page-wrap">
+        <div class="portal-gate">
+          <div class="gate-card client-theme">
+            <div class="gate-badge client">CLIENT PORTAL</div>
+            <h2>Client Login</h2>
+            <p class="muted" style="margin-bottom:14px">For homeowners booking services or posting job requests.</p>
+
+            <form id="customerLoginForm" class="form">
+              <div class="form-group">
+                <label>Client Email</label>
+                <input type="email" name="email" required placeholder="customer@homecare.com" />
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required placeholder="••••••••" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Sign In as Client</button>
+            </form>
+
+            <div class="gate-divider"><span>quick demo clients</span></div>
+
+            <div class="pro-demo-list">
+              <button type="button" class="pro-demo-btn" data-client-email="customer@homecare.com">
+                <span class="demo-avatar blue">ZM</span>
+                <span class="demo-meta">
+                  <strong>Zeyad Mohamed</strong>
+                  <span>Client · New Cairo</span>
+                </span>
+                <span class="btn btn-primary btn-xs">Enter</span>
+              </button>
+              <button type="button" class="pro-demo-btn" data-client-email="nourhan@homecare.com">
+                <span class="demo-avatar blue">NA</span>
+                <span class="demo-meta">
+                  <strong>Nourhan Adel</strong>
+                  <span>Client · Sheikh Zayed</span>
+                </span>
+                <span class="btn btn-primary btn-xs">Enter</span>
+              </button>
+            </div>
+
+            <div class="gate-footer-split">
+              <button type="button" class="btn btn-soft btn-sm" id="btnOpenCustomerRegister">+ New Client Account</button>
+              <button type="button" class="text-action emerald-link" id="btnSwitchToWorkerLogin">Worker Login →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2B. DEDICATED WORKER LOGIN VIEW -->
+    <section id="view-worker-login" class="view">
+      <div class="container page-wrap">
+        <div class="portal-gate">
+          <div class="gate-card worker-theme">
+            <div class="gate-badge worker">WORKER PORTAL</div>
+            <h2>Worker Login</h2>
+            <p class="muted" style="margin-bottom:14px">For plumbers, electricians &amp; technicians looking for work.</p>
+
+            <form id="providerLoginForm" class="form">
+              <div class="form-group">
+                <label>Worker Email</label>
+                <input type="email" name="email" required placeholder="provider@homecare.com" />
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required placeholder="••••••••" />
+              </div>
+              <button type="submit" class="btn btn-emerald btn-block">Sign In as Worker</button>
+            </form>
+
+            <div class="gate-divider"><span>quick demo workers</span></div>
+
+            <div class="pro-demo-list">
+              <button type="button" class="pro-demo-btn" data-pro-email="provider@homecare.com">
+                <span class="demo-avatar emerald">AH</span>
+                <span class="demo-meta">
+                  <strong>Ahmed Hassan</strong>
+                  <span>Plumber &amp; HVAC · Maadi</span>
+                </span>
+                <span class="btn btn-emerald btn-xs">Enter</span>
+              </button>
+              <button type="button" class="pro-demo-btn" data-pro-email="karim@homecare.com">
+                <span class="demo-avatar emerald">KM</span>
+                <span class="demo-meta">
+                  <strong>Karim Mansour</strong>
+                  <span>Electrician &amp; Smart Home · Nasr City</span>
+                </span>
+                <span class="btn btn-emerald btn-xs">Enter</span>
+              </button>
+              <button type="button" class="pro-demo-btn" data-pro-email="mostafa.pro@homecare.com">
+                <span class="demo-avatar emerald">MA</span>
+                <span class="demo-meta">
+                  <strong>Mostafa Abdelrahman</strong>
+                  <span>Appliances Repair · Heliopolis</span>
+                </span>
+                <span class="btn btn-emerald btn-xs">Enter</span>
+              </button>
+              <button type="button" class="pro-demo-btn" data-pro-email="mahmoud@homecare.com">
+                <span class="demo-avatar emerald">MS</span>
+                <span class="demo-meta">
+                  <strong>Mahmoud El-Shazly</strong>
+                  <span>AC &amp; Cooling · New Cairo</span>
+                </span>
+                <span class="btn btn-emerald btn-xs">Enter</span>
+              </button>
+              <button type="button" class="pro-demo-btn" data-pro-email="hassan@homecare.com">
+                <span class="demo-avatar emerald">HN</span>
+                <span class="demo-meta">
+                  <strong>Hassan El-Naggar</strong>
+                  <span>Carpenter &amp; Kitchens · Dokki</span>
+                </span>
+                <span class="btn btn-emerald btn-xs">Enter</span>
+              </button>
+              <button type="button" class="pro-demo-btn" data-pro-email="sara@homecare.com">
+                <span class="demo-avatar emerald">SE</span>
+                <span class="demo-meta">
+                  <strong>Sara El-Sayed</strong>
+                  <span>Cleaning &amp; Detailing · Zamalek</span>
+                </span>
+                <span class="btn btn-emerald btn-xs">Enter</span>
+              </button>
+            </div>
+
+            <div class="gate-footer-split">
+              <button type="button" class="btn btn-emerald-soft btn-sm" id="btnOpenProRegister">+ Register as Worker</button>
+              <button type="button" class="text-action" id="btnSwitchToClientLogin">Client Login →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CLIENT WORKSPACE (BOOKINGS & MY REQUESTS) -->
     <section id="view-bookings" class="view">
-      <div class="container section">
-        <div class="section-header">
-          <div>
-            <h2>My Bookings</h2>
-            <p class="muted">Track your upcoming and past home service appointments</p>
+      <div class="container page-wrap">
+        <div class="workspace-bar">
+          <h2 id="customerWelcomeTitle">My Bookings</h2>
+          <div class="booking-actions">
+            <button class="btn btn-soft btn-sm" id="btnCustomerPostRequest">+ Post Request</button>
+            <button class="btn btn-primary btn-sm" id="btnCustomerBrowse">+ Book Service</button>
           </div>
-          <div class="status-tabs" id="customerStatusTabs">
-            <button class="tab-btn active" data-status="all">All</button>
-            <button class="tab-btn" data-status="pending">Pending</button>
-            <button class="tab-btn" data-status="confirmed">Confirmed</button>
-            <button class="tab-btn" data-status="in_progress">In Progress</button>
-            <button class="tab-btn" data-status="completed">Completed</button>
-            <button class="tab-btn" data-status="cancelled">Cancelled</button>
-          </div>
+        </div>
+
+        <div class="kpi-grid" id="customerKpis"></div>
+
+        <div class="segmented-tabs" id="customerFilterTabs">
+          <button class="seg-tab active" data-cfilter="active">Active Bookings</button>
+          <button class="seg-tab" data-cfilter="requests" id="tabCustomerRequests">My Requests</button>
+          <button class="seg-tab" data-cfilter="past">Past</button>
         </div>
 
         <div class="bookings-list" id="customerBookingsList"></div>
       </div>
     </section>
 
-    <!-- PROVIDER STUDIO VIEW -->
+    <!-- 4. WORKER WORKSPACE (FIND WORK / MY JOBS / MY SERVICES) -->
     <section id="view-provider" class="view">
-      <div class="container section">
-        <div class="section-header">
-          <div>
-            <h2>Provider Studio</h2>
-            <p class="muted">Manage your service listings and customer booking requests</p>
+      <div class="container page-wrap">
+        <div class="workspace-bar">
+          <div class="pro-header-left">
+            <h2 id="providerWelcomeTitle">Worker Dashboard</h2>
+            <span class="badge badge-paid" id="providerTradeBadge">Worker</span>
           </div>
-          <button class="btn btn-primary" id="btnOpenAddService">+ Add New Service</button>
+          <div class="pro-switcher-inline">
+            <button type="button" class="btn btn-ghost btn-xs" data-pro-email="provider@homecare.com">Ahmed</button>
+            <button type="button" class="btn btn-ghost btn-xs" data-pro-email="karim@homecare.com">Karim</button>
+            <button type="button" class="btn btn-ghost btn-xs" data-pro-email="mostafa.pro@homecare.com">Mostafa</button>
+            <button type="button" class="btn btn-ghost btn-xs" data-pro-email="hassan@homecare.com">Hassan</button>
+            <button type="button" class="btn btn-ghost btn-xs" data-pro-email="sara@homecare.com">Sara</button>
+            <button class="btn btn-emerald btn-sm" id="btnOpenAddService">+ Add Service</button>
+          </div>
         </div>
 
         <div class="kpi-grid" id="providerKpis"></div>
 
-        <div class="panel">
-          <div class="panel-header">
-            <h3>Incoming Booking Requests</h3>
-          </div>
+        <div id="providerOpenWorkPane">
+          <div class="category-tabs" id="proRequestCatPills"></div>
+          <div class="bookings-list" id="providerOpenRequestsList"></div>
+        </div>
+
+        <div id="providerJobsPane" class="hidden">
           <div class="bookings-list" id="providerBookingsList"></div>
         </div>
 
-        <div class="panel">
-          <div class="panel-header">
-            <h3>My Services</h3>
-          </div>
+        <div id="providerServicesPane" class="hidden">
           <div class="services-grid" id="providerServicesGrid"></div>
         </div>
       </div>
     </section>
 
-    <!-- ADMIN CONSOLE VIEW -->
+    <!-- 5. ADMIN -->
     <section id="view-admin" class="view">
-      <div class="container section">
-        <div class="section-header">
-          <div>
-            <h2>Admin Console</h2>
-            <p class="muted">Platform-wide analytics, users, and booking oversight</p>
-          </div>
+      <div class="container page-wrap">
+        <div class="workspace-bar">
+          <h2>Admin Panel</h2>
         </div>
 
         <div class="kpi-grid" id="adminKpis"></div>
 
         <div class="panel">
-          <div class="panel-header">
-            <h3>Registered Users</h3>
-          </div>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
@@ -186,21 +315,13 @@
                   <th>Name</th>
                   <th>Email</th>
                   <th>Role</th>
-                  <th>Phone</th>
                   <th>Status</th>
-                  <th>Action</th>
+                  <th style="text-align:right">Action</th>
                 </tr>
               </thead>
               <tbody id="adminUsersTable"></tbody>
             </table>
           </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-header">
-            <h3>All Platform Bookings</h3>
-          </div>
-          <div class="bookings-list" id="adminBookingsList"></div>
         </div>
       </div>
     </section>
@@ -208,87 +329,117 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p><strong>HomeCare</strong> — Full-Stack Home Service Booking System (Node.js + Express + SQLite)</p>
-      <p class="muted">Demo Accounts: customer@homecare.com / provider@homecare.com / admin@homecare.com</p>
+      <span><strong>HomeCare</strong> · Cairo &amp; Giza</span>
+      <div class="footer-links">
+        <button type="button" class="btn btn-ghost btn-xs" id="btnFooterClientLogin">Client Login</button>
+        <button type="button" class="btn btn-ghost btn-xs" id="btnFooterWorkerLogin">Worker Login</button>
+        <button type="button" class="btn btn-ghost btn-xs" id="btnDemoAdmin">Admin Demo</button>
+      </div>
     </div>
   </footer>
 
-  <!-- AUTH MODAL -->
-  <div class="modal-backdrop hidden" id="authModal">
+  <!-- REGISTER MODAL (STRICTLY SCOPED TO CLIENT OR WORKER) -->
+  <div class="modal-backdrop hidden" id="registerModal">
     <div class="modal">
-      <button class="modal-close" data-close="authModal">&times;</button>
-      <div class="modal-tabs">
-        <button class="modal-tab active" id="tabLogin">Sign In</button>
-        <button class="modal-tab" id="tabRegister">Create Account</button>
-      </div>
-
-      <form id="loginForm" class="form">
+      <button class="modal-close" data-close="registerModal" aria-label="Close">&times;</button>
+      <div class="gate-badge client" id="registerRoleBadge">CLIENT ACCOUNT</div>
+      <h3 id="registerModalTitle">New Account</h3>
+      <form id="registerForm" class="form">
+        <input type="hidden" name="role" id="registerRoleInput" value="customer" />
         <div class="form-group">
-          <label>Email</label>
-          <input type="email" name="email" required placeholder="you@example.com" />
+          <label>Name</label>
+          <input type="text" name="name" required placeholder="Full name" />
         </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" name="password" required placeholder="••••••••" />
-        </div>
-        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
-      </form>
-
-      <form id="registerForm" class="form hidden">
-        <div class="form-group">
-          <label>Full Name</label>
-          <input type="text" name="name" required placeholder="Zeyad Mohamed" />
+        <div class="form-group hidden" id="specialtyGroup">
+          <label>Trade Specialty</label>
+          <select name="specialty">
+            <option value="Plumber">Plumber</option>
+            <option value="Electrician">Electrician</option>
+            <option value="AC & HVAC Technician">AC &amp; HVAC</option>
+            <option value="Home Cleaning Specialist">Cleaning</option>
+            <option value="Carpenter">Carpenter</option>
+            <option value="Painter">Painter</option>
+          </select>
         </div>
         <div class="form-group">
           <label>Email</label>
-          <input type="email" name="email" required placeholder="you@example.com" />
+          <input type="email" name="email" required placeholder="name@example.com" />
         </div>
         <div class="form-row">
           <div class="form-group">
             <label>Password</label>
-            <input type="password" name="password" required minlength="6" placeholder="Min 6 chars" />
+            <input type="password" name="password" required minlength="6" placeholder="6+ chars" />
           </div>
-          <div class="form-group">
-            <label>Account Type</label>
-            <select name="role">
-              <option value="customer">Customer</option>
-              <option value="provider">Service Provider</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-row">
           <div class="form-group">
             <label>Phone</label>
-            <input type="text" name="phone" placeholder="+20 100 ..." />
-          </div>
-          <div class="form-group">
-            <label>Address</label>
-            <input type="text" name="address" placeholder="Cairo, Egypt" />
+            <input type="text" name="phone" placeholder="+20 100..." />
           </div>
         </div>
-        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        <div class="form-group">
+          <label>Address</label>
+          <input type="text" name="address" placeholder="New Cairo / Maadi / Zayed" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="registerSubmitBtn">Create Account</button>
       </form>
     </div>
   </div>
 
-  <!-- SERVICE DETAIL & BOOKING MODAL -->
+  <!-- PROFILE MODAL -->
+  <div class="modal-backdrop hidden" id="profileModal">
+    <div class="modal">
+      <button class="modal-close" data-close="profileModal" aria-label="Close">&times;</button>
+      <h3>Edit Profile</h3>
+      <form id="profileForm" class="form">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" name="name" required />
+        </div>
+        <div class="form-group hidden" id="profileSpecialtyGroup">
+          <label>Specialty</label>
+          <input type="text" name="specialty" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="text" name="phone" />
+          </div>
+          <div class="form-group">
+            <label>Address</label>
+            <input type="text" name="address" />
+          </div>
+        </div>
+        <input type="hidden" name="bio" />
+        <button type="submit" class="btn btn-primary btn-block">Save</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BOOKING MODAL -->
   <div class="modal-backdrop hidden" id="serviceModal">
     <div class="modal modal-lg">
-      <button class="modal-close" data-close="serviceModal">&times;</button>
+      <button class="modal-close" data-close="serviceModal" aria-label="Close">&times;</button>
       <div id="serviceModalContent"></div>
     </div>
   </div>
 
-  <!-- ADD/EDIT SERVICE MODAL (PROVIDER) -->
+  <!-- CHAT / PAY / RESCHEDULE MODAL -->
+  <div class="modal-backdrop hidden" id="bookingDetailModal">
+    <div class="modal">
+      <button class="modal-close" data-close="bookingDetailModal" aria-label="Close">&times;</button>
+      <div id="bookingDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT SERVICE MODAL -->
   <div class="modal-backdrop hidden" id="providerServiceModal">
     <div class="modal">
-      <button class="modal-close" data-close="providerServiceModal">&times;</button>
-      <h3 id="providerServiceModalTitle">Add New Service</h3>
+      <button class="modal-close" data-close="providerServiceModal" aria-label="Close">&times;</button>
+      <h3 id="providerServiceModalTitle">Add Service</h3>
       <form id="providerServiceForm" class="form">
         <input type="hidden" name="id" />
         <div class="form-group">
-          <label>Service Title</label>
-          <input type="text" name="title" required placeholder="e.g., Emergency Pipe Leak Repair" />
+          <label>Title</label>
+          <input type="text" name="title" required placeholder="Service name" />
         </div>
         <div class="form-row">
           <div class="form-group">
@@ -297,63 +448,117 @@
           </div>
           <div class="form-group">
             <label>Price (EGP)</label>
-            <input type="number" name="price" required min="0" step="10" placeholder="350" />
+            <input type="number" name="price" required min="0" step="10" placeholder="400" />
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Duration (minutes)</label>
-            <input type="number" name="duration_minutes" required min="15" step="15" value="60" />
+            <label>Duration (mins)</label>
+            <input type="number" name="duration_minutes" required min="15" max="720" step="15" value="60" />
           </div>
           <div class="form-group">
-            <label>Service Area / Location</label>
-            <input type="text" name="location" required value="Cairo & Giza" />
+            <label>Area</label>
+            <input type="text" name="location" required value="Cairo &amp; Giza" />
           </div>
         </div>
         <div class="form-group">
           <label>Image URL (optional)</label>
-          <input type="url" name="image_url" placeholder="https://..." />
+          <input type="text" name="image_url" placeholder="/images/... or https://..." />
         </div>
         <div class="form-group">
-          <label>Description</label>
-          <textarea name="description" rows="3" required placeholder="Describe what is included in this service..."></textarea>
+          <label>Short Description</label>
+          <textarea name="description" rows="2" required placeholder="What's included..."></textarea>
         </div>
-        <button type="submit" class="btn btn-primary btn-block">Save Service</button>
+        <button type="submit" class="btn btn-emerald btn-block">Save Service</button>
       </form>
+    </div>
+  </div>
+
+  <!-- POST CUSTOMER JOB REQUEST MODAL -->
+  <div class="modal-backdrop hidden" id="postRequestModal">
+    <div class="modal">
+      <button class="modal-close" data-close="postRequestModal" aria-label="Close">&times;</button>
+      <h3>Post a Job Request</h3>
+      <form id="postRequestForm" class="form">
+        <div class="form-group">
+          <label>What do you need fixed?</label>
+          <input type="text" name="title" required placeholder="e.g. Bathroom water heater leak..." />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category</label>
+            <select name="category_id" id="requestCategorySelect" required></select>
+          </div>
+          <div class="form-group">
+            <label>Budget (EGP)</label>
+            <input type="number" name="budget" required min="50" step="25" value="400" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" name="preferred_date" id="requestDateInput" required />
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <select name="preferred_time" required>
+              <option value="09:00">09:00 AM</option>
+              <option value="10:00">10:00 AM</option>
+              <option value="11:00" selected>11:00 AM</option>
+              <option value="14:00">02:00 PM</option>
+              <option value="16:00">04:00 PM</option>
+              <option value="18:00">06:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Address</label>
+          <input type="text" name="address" id="requestAddressInput" required placeholder="District / Building..." />
+        </div>
+        <div class="form-group">
+          <input type="text" name="description" placeholder="Extra details (optional)..." />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Post Request for Workers</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- WORKER "I CAN COME" OFFER MODAL -->
+  <div class="modal-backdrop hidden" id="sendOfferModal">
+    <div class="modal">
+      <button class="modal-close" data-close="sendOfferModal" aria-label="Close">&times;</button>
+      <div id="sendOfferContent"></div>
     </div>
   </div>
 
   <!-- REVIEW MODAL -->
   <div class="modal-backdrop hidden" id="reviewModal">
     <div class="modal">
-      <button class="modal-close" data-close="reviewModal">&times;</button>
-      <h3>Rate & Review Service</h3>
-      <p class="muted" id="reviewServiceLabel"></p>
+      <button class="modal-close" data-close="reviewModal" aria-label="Close">&times;</button>
+      <h3>Rate Service</h3>
+      <p class="muted" id="reviewServiceLabel" style="margin-top:4px"></p>
       <form id="reviewForm" class="form">
         <input type="hidden" name="booking_id" />
-        <div class="form-group">
-          <label>Rating</label>
-          <select name="rating" required>
-            <option value="5">★★★★★ — 5 (Excellent)</option>
-            <option value="4">★★★★☆ — 4 (Very Good)</option>
-            <option value="3">★★★☆☆ — 3 (Good)</option>
-            <option value="2">★★☆☆☆ — 2 (Fair)</option>
-            <option value="1">★☆☆☆☆ — 1 (Poor)</option>
-          </select>
+        <input type="hidden" name="rating" id="reviewRatingInput" value="5" />
+        <div class="star-picker" id="starPicker">
+          <button type="button" class="star-btn" data-star="1">1</button>
+          <button type="button" class="star-btn" data-star="2">2</button>
+          <button type="button" class="star-btn" data-star="3">3</button>
+          <button type="button" class="star-btn" data-star="4">4</button>
+          <button type="button" class="star-btn active" data-star="5">5</button>
         </div>
         <div class="form-group">
-          <label>Comment</label>
-          <textarea name="comment" rows="3" placeholder="Share your experience with this provider..."></textarea>
+          <input type="text" name="comment" placeholder="Quick comment (optional)..." />
         </div>
-        <button type="submit" class="btn btn-primary btn-block">Submit Review</button>
+        <button type="submit" class="btn btn-primary btn-block">Submit Rating</button>
       </form>
     </div>
   </div>
 
-  <!-- TOAST CONTAINER -->
   <div class="toast-container" id="toastContainer"></div>
 
   <script src="/js/api.js"></script>
+  <script src="/js/effects.js"></script>
   <script src="/js/app.js"></script>
 </body>
 </html>

@@ -1,12 +1,13 @@
 {
   "name": "home-service-booking-backend",
-  "version": "1.0.0",
-  "description": "Backend API for Home Service Booking System",
+  "version": "2.0.0",
+  "description": "Hardened Full-Stack Backend API for HomeCare Home Service Booking System",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "seed": "node utils/seed.js"
+    "seed": "node utils/seed.js",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
